@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Timecode de entrevista</title>
+<style>
+@font-face { font-family: 'Noto Sans'; src: url('/fonts/notosans-regular-webfont.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Sans'; src: url('/fonts/notosans-black-webfont.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('/fonts/playfairdisplay-regular-webfont.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('/fonts/playfairdisplay-bold-webfont.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --ink: #000036;
+  --text: #1a1a1a;
+  --muted: #6b6b7b;
+  --line: #e2e2ea;
+  --soft: #f6f6f9;
+  --display: 'Playfair Display', Georgia, serif;
+  --sans: 'Noto Sans', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--sans);
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.screen { display: none; min-height: 100%; }
+.screen.active { display: flex; flex-direction: column; }
+.wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.eyebrow { font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mono { font-variant-numeric: tabular-nums; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 52px; padding: 0 24px; border-radius: 6px;
+  background: var(--ink); color: #fff;
+  font-size: 14px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+}
+.btn:active { transform: scale(.98); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.block { width: 100%; }
+
+/* Início */
+#start { justify-content: center; padding: 48px 0; }
+#start h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 8vw, 56px); line-height: 1.1; color: var(--ink); margin: 12px 0 16px; }
+#start p.lead { color: var(--muted); line-height: 1.6; margin-bottom: 40px; max-width: 46ch; }
+label.eyebrow { display: block; margin-bottom: 8px; }
+#name {
+  width: 100%; height: 56px; padding: 0 16px; margin-bottom: 16px;
+  border: 1px solid var(--line); border-radius: 6px;
+  font: inherit; font-size: 18px; color: var(--text);
+}
+#name:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(0,0,54,.12); }
+.hint { margin-top: 16px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* Entrevista */
+.bar {
+  position: sticky; top: 0; z-index: 2;
+  background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 76px; }
+.who { min-width: 0; }
+.who strong { display: block; font-family: var(--display); font-size: 18px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clock { font-family: var(--display); font-weight: 700; font-size: 34px; color: var(--ink); }
+.rec { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #d62d2d; margin-right: 8px; vertical-align: middle; animation: blink 1.4s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+
+.list { padding: 16px 0 140px; display: flex; flex-direction: column; gap: 10px; }
+.q {
+  display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 14px;
+  width: 100%; text-align: left;
+  padding: 18px 16px; border-radius: 8px;
+  border: 1px solid var(--line); background: #fff;
+  transition: background .15s, border-color .15s;
+}
+.q:active { transform: scale(.99); }
+.q .n { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink); text-align: center; }
+.q .t { font-size: 15px; line-height: 1.45; }
+.q .last { font-size: 13px; color: var(--muted); text-align: right; white-space: nowrap; }
+.q.done { background: var(--soft); }
+.q.done .last { color: var(--ink); font-weight: 900; }
+.q.current { border-color: var(--ink); box-shadow: inset 4px 0 0 var(--ink); }
+.q.flash { animation: flash .5s; }
+@keyframes flash { from { background: rgba(0,0,54,.14); } }
+
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+  background: #fff; border-top: 1px solid var(--line);
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+}
+.dock .wrap { display: flex; gap: 10px; }
+.dock .btn { flex: 1; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 12px);
+  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 6px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: .2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Resumo */
+#summary .wrap { padding-top: 40px; padding-bottom: 24px; }
+#summary h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); color: var(--ink); line-height: 1.15; margin: 8px 0 6px; }
+.meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.tab { padding: 10px 14px; font-size: 13px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab.on { color: var(--ink); border-color: var(--ink); }
+.rows { list-style: none; }
+.rows li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rows .tc { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--ink); }
+.rows .qq { font-size: 15px; line-height: 1.45; }
+.rows .qq small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+.rows .skip .qq { color: var(--muted); }
+.empty { padding: 32px 0; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section id="start" class="screen">
+  <div class="wrap">
+    <div class="eyebrow">Ferramenta de pesquisa</div>
+    <h1>Timecode de entrevista</h1>
+    <p class="lead">Comece a gravar no celular e toque em começar ao mesmo tempo. Durante a conversa, toque na pergunta que está sendo respondida: o tempo é marcado sozinho, em qualquer ordem.</p>
+    <form id="startForm">
+      <label class="eyebrow" for="name">Participante</label>
+      <input id="name" autocomplete="off" required placeholder="Nome">
+      <button class="btn block" type="submit">Começar entrevista</button>
+    </form>
+    <p class="hint" id="resumeHint" hidden></p>
+  </div>
+</section>
+
+<section id="live" class="screen">
+  <div class="bar">
+    <div class="wrap">
+      <div class="who"><span class="eyebrow"><span class="rec"></span>Gravando</span><strong id="who"></strong></div>
+      <div class="clock mono" id="clock">00:00</div>
+    </div>
+  </div>
+  <div class="wrap"><div class="list" id="list"></div></div>
+  <div class="dock">
+    <div class="wrap">
+      <button class="btn ghost" id="undo">Desfazer</button>
+      <button class="btn" id="finish">Finalizar</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</section>
+
+<section id="summary" class="screen">
+  <div class="wrap">
+    <div class="eyebrow">Entrevista finalizada</div>
+    <h2 id="sumTitle"></h2>
+    <p class="meta" id="sumMeta"></p>
+    <div class="tabs">
+      <button class="tab on" data-view="time">Linha do tempo</button>
+      <button class="tab" data-view="question">Por pergunta</button>
+    </div>
+    <ul class="rows" id="rows"></ul>
+  </div>
+  <div class="dock">
+    <div class="wrap">
+      <button class="btn ghost" id="copy">Copiar</button>
+      <button class="btn" id="download">Baixar .md</button>
+    </div>
+  </div>
+  <div style="text-align:center;padding:0 0 120px"><button class="tab" id="restart">Nova entrevista</button></div>
+</section>
+
+<script>
+const QUESTIONS = [
+  "Qual é sua história profissional? Como você chegou à antropologia?",
+  "Como foi sua chegada para atuar profissionalmente como antropóloga/o?",
+  "Quais são os principais desafios quando você está trabalhando como antropóloga/o?",
+  "Qual teoria ou metodologia foi indispensável para você?",
+  "Que técnicas ou ferramentas de pesquisa você utiliza com frequência?",
+  "Que competências você precisou aprimorar depois da faculdade? Como é o mercado?",
+  "Como tecnologias e IA impactaram sua pesquisa e sua prática?",
+  "Que habilidades interpessoais e comportamentais são fundamentais para você?",
+  "Como você lida com diferenças culturais e conflitos de perspectiva?",
+  "Como você administra dilemas éticos com populações vulneráveis?",
+  "O que você recomenda para quem está começando em antropologia?"
+];
+const KEY = 'entrevista-timecode-v2';
+const $ = id => document.getElementById(id);
+
+let s = load() || { name: '', startedAt: null, endedAt: null, marks: [] };
+let tick = null;
+
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
+function save() { localStorage.setItem(KEY, JSON.stringify(s)); }
+
+function fmt(ms) {
+  const t = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+  const p = n => String(n).padStart(2, '0');
+  return h ? `${h}:${p(m)}:${p(sec)}` : `${p(m)}:${p(sec)}`;
+}
+function elapsed() { return (s.endedAt || Date.now()) - s.startedAt; }
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.toggle('active', el.id === id));
+  window.scrollTo(0, 0);
+}
+
+/* Início */
+function renderStart() {
+  show('start');
+  $('name').value = '';
+  $('resumeHint').hidden = true;
+}
+$('startForm').addEventListener('submit', e => {
+  e.preventDefault();
+  s = { name: $('name').value.trim(), startedAt: Date.now(), endedAt: null, marks: [] };
+  save();
+  renderLive();
+});
+
+/* Entrevista */
+function renderLive() {
+  show('live');
+  $('who').textContent = s.name;
+  const list = $('list');
+  list.textContent = '';
+  QUESTIONS.forEach((q, i) => {
+    const b = document.createElement('button');
+    b.className = 'q';
+    b.dataset.i = i;
+    b.innerHTML = '<span class="n"></span><span class="t"></span><span class="last mono"></span>';
+    b.querySelector('.n').textContent = i + 1;
+    b.querySelector('.t').textContent = q;
+    b.addEventListener('click', () => mark(i, b));
+    list.appendChild(b);
+  });
+  paintList();
+  clearInterval(tick);
+  const upd = () => { $('clock').textContent = fmt(elapsed()); };
+  upd();
+  tick = setInterval(upd, 250);
+}
+function mark(i, el) {
+  const ms = elapsed();
+  s.marks.push({ q: i, ms });
+  save();
+  paintList();
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  if (navigator.vibrate) navigator.vibrate(15);
+  toast(`P${i + 1} marcada em ${fmt(ms)}`);
+}
+function paintList() {
+  const current = s.marks.length ? s.marks[s.marks.length - 1].q : -1;
+  document.querySelectorAll('.q').forEach(b => {
+    const i = +b.dataset.i;
+    const mine = s.marks.filter(m => m.q === i);
+    b.classList.toggle('done', mine.length > 0);
+    b.classList.toggle('current', i === current);
+    b.querySelector('.last').textContent = mine.length
+      ? fmt(mine[mine.length - 1].ms) + (mine.length > 1 ? ` ×${mine.length}` : '')
+      : '';
+  });
+}
+$('undo').addEventListener('click', () => {
+  const m = s.marks.pop();
+  save(); paintList();
+  toast(m ? `Desfeito: P${m.q + 1} em ${fmt(m.ms)}` : 'Nada para desfazer');
+});
+let finishArmed = null;
+$('finish').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!finishArmed) {
+    b.textContent = 'Confirmar?';
+    finishArmed = setTimeout(() => { b.textContent = 'Finalizar'; finishArmed = null; }, 2500);
+    return;
+  }
+  clearTimeout(finishArmed); finishArmed = null; b.textContent = 'Finalizar';
+  clearInterval(tick);
+  s.endedAt = Date.now();
+  save();
+  renderSummary();
+});
+
+let toastT;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 1400);
+}
+
+/* Resumo */
+let view = 'time';
+function sorted() { return [...s.marks].sort((a, b) => a.ms - b.ms); }
+function dateLabel() {
+  return new Date(s.startedAt).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function renderSummary() {
+  show('summary');
+  $('sumTitle').textContent = s.name;
+  const asked = new Set(s.marks.map(m => m.q)).size;
+  $('sumMeta').textContent = `${dateLabel()} · duração ${fmt(elapsed())} · ${asked} de ${QUESTIONS.length} perguntas`;
+  paintRows();
+}
+function paintRows() {
+  document.querySelectorAll('.tab[data-view]').forEach(t => t.classList.toggle('on', t.dataset.view === view));
+  const ul = $('rows');
+  ul.textContent = '';
+  const add = (tc, q, note, skip) => {
+    const li = document.createElement('li');
+    if (skip) li.className = 'skip';
+    li.innerHTML = '<span class="tc mono"></span><span class="qq"></span>';
+    li.querySelector('.tc').textContent = tc;
+    li.querySelector('.qq').textContent = q;
+    if (note) { const sm = document.createElement('small'); sm.textContent = note; li.querySelector('.qq').appendChild(sm); }
+    ul.appendChild(li);
+  };
+  if (view === 'time') {
+    if (!s.marks.length) { ul.innerHTML = '<li class="empty">Nenhuma marcação.</li>'; return; }
+    sorted().forEach(m => add(fmt(m.ms), `P${m.q + 1}. ${QUESTIONS[m.q]}`));
+  } else {
+    QUESTIONS.forEach((q, i) => {
+      const times = sorted().filter(m => m.q === i).map(m => fmt(m.ms));
+      add(times[0] || '—', `P${i + 1}. ${q}`, times.length > 1 ? `Também em ${times.slice(1).join(', ')}` : (times.length ? '' : 'Não marcada'), !times.length);
+    });
+  }
+}
+document.querySelectorAll('.tab[data-view]').forEach(t => t.addEventListener('click', () => { view = t.dataset.view; paintRows(); }));
+
+function markdown() {
+  const L = [];
+  L.push(`# Entrevista — ${s.name}`, '');
+  L.push(`- Data: ${dateLabel()}`);
+  L.push(`- Início: ${new Date(s.startedAt).toLocaleTimeString('pt-BR')}`);
+  L.push(`- Duração: ${fmt(elapsed())}`, '');
+  L.push('## Linha do tempo', '', '| Timecode | Pergunta |', '|---|---|');
+  sorted().forEach(m => L.push(`| ${fmt(m.ms)} | P${m.q + 1}. ${QUESTIONS[m.q].replace(/\|/g, '\\|')} |`));
+  L.push('', '## Por pergunta', '');
+  QUESTIONS.forEach((q, i) => {
+    const times = sorted().filter(m => m.q === i).map(m => fmt(m.ms));
+    L.push(`- **P${i + 1}.** ${q} — ${times.length ? times.join(', ') : '_não marcada_'}`);
+  });
+  return L.join('\n') + '\n';
+}
+function slug(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'participante'; }
+$('download').addEventListener('click', () => {
+  const blob = new Blob([markdown()], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `timecodes-${slug(s.name)}-${new Date(s.startedAt).toISOString().slice(0, 10)}.md`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('copy').addEventListener('click', async () => {
+  const b = $('copy');
+  try { await navigator.clipboard.writeText(markdown()); b.textContent = 'Copiado'; }
+  catch { b.textContent = 'Falhou'; }
+  setTimeout(() => { b.textContent = 'Copiar'; }, 1500);
+});
+$('restart').addEventListener('click', () => { localStorage.removeItem(KEY); s = { name: '', startedAt: null, endedAt: null, marks: [] }; renderStart(); });
+
+/* Retoma sessão se a página recarregar */
+if (s.startedAt && !s.endedAt) renderLive();
+else if (s.startedAt && s.endedAt) renderSummary();
+else renderStart();
+</script>
+</body>
+</html>
