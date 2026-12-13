@@ -11,8 +11,6 @@ tags:
   - cocriação
 ---
 
-# Notas #016: O valor está na troca
-
 Hoje fomos encontrar com o Guilherme, a Nata e a Nina na SladCo, um café charmoso na Vila Mariana que tem bolos e uma pavlova respeitável. É comandado pela Alfyia, que é da Rússia. É um lugar frequentado por pessoas de várias nacionalidades e tem sempre gente falando idiomas diferentes. Toda vez que vou lá, tento entender algumas palavras novas. Ir lá é mesmo uma experiência.
 
 Na volta, vim conversando com a Leili sobre gastronomia e sobre como é diferente aprender a cozinhar com alguém. Falamos de como o valor de uma aula de culinária muda quando ela tem algum significado emocional para a gente, como uma referência cultural compartilhada. Começamos a elucubrar sobre as diferenças entre aprender a cozinhar pela internet e durante uma viagem. Lembrei imediatamente de uma aula de massas que ela fez na Itália.
