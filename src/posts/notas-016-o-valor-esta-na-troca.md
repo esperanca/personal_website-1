@@ -1,17 +1,17 @@
 ---
 layout: layouts/post.njk
-title: "Notas #015: O valor está na troca"
+title: "Notas #016: O valor está na troca"
 metaTitle: "O valor está na troca"
 metaDesc: "Sobre como o valor de uma experiência está na troca e na percepção de que alguém está prestando atenção."
 date: 2026-12-13T22:20:00.000Z
-draft: true
+draft: false
 tags:
   - experiência
   - design de serviços
   - cocriação
 ---
 
-# Notas #015: O valor está na troca
+# Notas #016: O valor está na troca
 
 Hoje fomos encontrar com o Guilherme, a Nata e a Nina na SladCo, um café charmoso na Vila Mariana que tem bolos e uma pavlova respeitável. É comandado pela Alfyia, que é da Rússia. É um lugar frequentado por pessoas de várias nacionalidades e tem sempre gente falando idiomas diferentes. Toda vez que vou lá, tento entender algumas palavras novas. Ir lá é mesmo uma experiência.
 
@@ -36,6 +36,8 @@ Ter informações sobre o comportamento e o perfil do cliente ajuda a entender s
 Essa troca ajuda a orientar quais informações precisam circular entre o *frontstage* (palco) e o *backstage* (bastidores) do serviço. Quando o que se aprende na interação é incorporado à prestação do serviço, a personalização acontece também durante a experiência.
 
 Pense numa escala de atenção humana: quanto da atenção de outra pessoa chega ao cliente durante uma aula de culinária?
+
+![Escala de atenção humana: de máquina a trabalho humano presencial e personalizado](/images/escala-atencao-humana.png)
 
 A escala é ilustrativa, não científica, e não representa uma hierarquia de valor. Uma resposta automática pode resolver bem um problema simples, assim como uma interação presencial pode ser impessoal.
 
