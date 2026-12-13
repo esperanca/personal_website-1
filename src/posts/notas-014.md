@@ -43,7 +43,7 @@ Depois ela disse:
 
 Três dias depois, a entrega chegou. De novo com produtos legais, um pouco mais caros, e com uns 50 reais em brindes. Só que os brindes não vinham com nenhum reconhecimento do atraso. O esforço de agradar estava separado do esforço de entregar o que foi pedido e de recuperar a relação, e por isso virou um gesto vazio. No fim das contas, a experiência de se recuperar de um incidente foi muito ruim pra ela.
 
-Só depois ela percebeu que o [atendimento automático simulava uma pessoa](/posts/a-maquina-ficou-fofa/). Na hora, estava no meio de uma semana cheia de trabalho, preocupada com uma entrega que não tinha chegado, num serviço que ela usa, nas palavras dela, "justamente pra não ter esse tipo de preocupação". Quando perguntei o que deixou claro que era um bot, ela respondeu:
+Só depois ela percebeu que o atendimento automático [simulava uma pessoa](/posts/a-maquina-ficou-fofa/). Na hora, estava no meio de uma semana cheia de trabalho, preocupada com uma entrega que não tinha chegado, num serviço que ela usa, nas palavras dela, "justamente pra não ter esse tipo de preocupação". Quando perguntei o que deixou claro que era um bot, ela respondeu:
 
 > "Em nenhum momento a pessoa que me respondeu falou 'olá, fulano, meu nome é tal e eu estou aqui pra te ajudar'. Não teve uma pessoa com nome conversando comigo. Eu tenho que me identificar o tempo todo, mas lá do outro lado não tinha ninguém com nenhum nome pra eu falar 'fulano, e aí?'."
 
