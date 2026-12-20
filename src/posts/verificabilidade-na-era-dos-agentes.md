@@ -21,7 +21,7 @@ Imagine pedir a um agente do seu banco que cancele um pagamento agendado. Alguns
 
 É uma afirmação sobre o estado de uma transação financeira. Precisamos poder confirmar se o cancelamento aconteceu, qual pagamento foi cancelado, se o agente tinha autorização para fazê-lo e se a operação foi efetivamente concluída. O cliente não precisa examinar todos esses registros, mas eles precisam existir.
 
-Esse é o ponto de partida da definição que proponho em *Desenhando Confiança*:
+Em *Desenhando Confiança*, proponho a seguinte definição:
 
 > Verificabilidade é a qualidade de uma afirmação, decisão ou ação cuja base relevante pode ser examinada por caminhos proporcionais ao seu impacto. Algo verificável não é necessariamente verdadeiro, correto ou justo. Significa que existem meios para examiná-lo.
 
