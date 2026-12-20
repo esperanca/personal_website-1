@@ -15,13 +15,15 @@ lang: "pt-BR"
 ---
 *O que as discussões recentes na Perplexity, na OpenAI e na Anthropic nos dizem sobre o comportamento dos agentes e a verificabilidade dos serviços e das organizações.*
 
-Há alguns meses, venho escrevendo sobre confiança em serviços que utilizam agentes de inteligência artificial. Uma questão que aparece com frequência nessa pesquisa é como podemos conferir o que um agente fez sem depender apenas do que aparece em uma interface de chat.
+Há alguns meses, venho escrevendo sobre confiança em serviços que utilizam agentes de inteligência artificial. Uma questão recorrente nessa pesquisa é como podemos conferir o que um agente fez sem depender apenas do que aparece em uma interface de chat.
 
 Imagine pedir a um agente do seu banco que cancele um pagamento agendado. Alguns segundos depois, ele informa que o pagamento foi cancelado.
 
 É uma afirmação sobre o estado de uma transação financeira. Precisamos poder confirmar se o cancelamento aconteceu, qual pagamento foi cancelado, se o agente tinha autorização para fazê-lo e se a operação foi efetivamente concluída. O cliente não precisa examinar todos esses registros, mas eles precisam existir.
 
-Em *Desenhando Confiança*, descrevo verificabilidade como a qualidade de uma afirmação, decisão ou ação cuja base relevante pode ser examinada por caminhos proporcionais ao seu impacto. Algo verificável não é necessariamente verdadeiro, correto ou justo. Significa que existem meios para examiná-lo.
+Esse é o ponto de partida da definição que proponho em *Desenhando Confiança*:
+
+> Verificabilidade é a qualidade de uma afirmação, decisão ou ação cuja base relevante pode ser examinada por caminhos proporcionais ao seu impacto. Algo verificável não é necessariamente verdadeiro, correto ou justo. Significa que existem meios para examiná-lo.
 
 Na minha pesquisa, o comportamento dos agentes é o ponto de partida para discutir verificabilidade. Mas a questão é maior do que isso. Para verificar um cancelamento, por exemplo, precisamos examinar também o estado do pagamento no sistema financeiro e as regras que governam a operação, e cruzar o que encontramos com os registros dos diferentes participantes do serviço. A afirmação do agente pode estar de acordo com o que uma ferramenta lhe informou e, ainda assim, não corresponder ao que aconteceu.
 
