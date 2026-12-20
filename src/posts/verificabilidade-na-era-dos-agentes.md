@@ -15,7 +15,7 @@ lang: "pt-BR"
 ---
 *O que as discussões recentes na Perplexity, na OpenAI e na Anthropic nos dizem sobre o comportamento dos agentes e a verificabilidade dos serviços e das organizações.*
 
-Há alguns meses, venho escrevendo sobre confiança em serviços que utilizam agentes de inteligência artificial. Uma questão que aparece com frequência nessa pesquisa é como podemos conferir o que um agente fez sem depender apenas do que ele nos diz.
+Há alguns meses, venho escrevendo sobre confiança em serviços que utilizam agentes de inteligência artificial. Uma questão que aparece com frequência nessa pesquisa é como podemos conferir o que um agente fez sem depender apenas do que aparece em uma interface de chat.
 
 Imagine pedir a um agente do seu banco que cancele um pagamento agendado. Alguns segundos depois, ele informa que o pagamento foi cancelado.
 
