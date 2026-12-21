@@ -103,17 +103,13 @@ Na [discussão que se seguiu](https://news.ycombinator.com/item?id=50958822), Su
 
 ## O que os pesquisadores da OpenAI sabem sobre as decisões de seus agentes?
 
-Em 18 de dezembro, a OpenAI publicou uma [investigação sobre a supervisão humana](https://openai.com/index/human-oversight-of-ai-research/) (*human oversight*) na pesquisa realizada com agentes. O estudo examina a utilização interna do Codex. Os agentes já participam de decisões que podem modificar o que um experimento investiga e como seus resultados serão interpretados.
+Em 18 de dezembro, a OpenAI publicou um [estudo sobre supervisão humana](https://openai.com/index/human-oversight-of-ai-research/) (*human oversight*) no trabalho dos seus próprios pesquisadores com o Codex. Uma das partes do estudo perguntou a 94 pesquisadores sobre decisões que os agentes tinham tomado ao longo do trabalho, como mudar o que um experimento mede ou como interpretar um resultado.
 
-Entre abril e novembro de 2026, excluídos os fluxos massivamente automatizados, o número de decisões de desenho de pesquisa atribuídas ao Codex aumentou 16 vezes, enquanto o volume de utilização cresceu oito vezes.
+As perguntas eram de múltipla escolha, com três alternativas. Nas decisões que os próprios pesquisadores consideraram mais importantes, eles acertaram 51% das perguntas que responderam. Um palpite ao acaso acertaria 33%. E 40% dessas decisões nem apareciam no relato que o Codex entregava ao fim do trabalho.
 
-Em outra parte da investigação, 94 pesquisadores responderam a 540 perguntas de múltipla escolha, com três alternativas cada, sobre decisões tomadas pelos seus agentes. Nas decisões que eles mesmos classificaram como de máxima importância, acertaram 51% das perguntas que tentaram responder. Um palpite ao acaso acertaria 33%. O relato final do Codex mencionava 60% dessas decisões, e as outras 40% ficaram de fora.
+O estudo olha para uma única organização e mede o que os pesquisadores sabiam depois do trabalho feito. Ele não mostra que a IA causou essa falta de compreensão. Mostra que uma pessoa pode continuar responsável por uma decisão sem conhecer algumas das escolhas que a produziram.
 
-O estudo tem limitações: mede a compreensão retrospectiva de pesquisadores de uma única organização, não a qualidade de todas as decisões ou a eficácia de todos os mecanismos de supervisão. Seus resultados também não permitem atribuir causalmente à IA a perda de compreensão. A própria OpenAI relata situações nas quais agentes ajudam a reunir informações e melhorar a revisão humana.
-
-Ainda assim, o estudo ajuda a localizar um problema. Uma pessoa pode continuar responsável por uma decisão sem conhecer algumas das escolhas que contribuíram para produzi-la.
-
-Não basta preservar uma etapa de aprovação humana no processo. É preciso preservar as condições que permitem às pessoas exercer seu julgamento. O estudo não trata da verificação formal, mas oferece um exemplo de como a compreensão das decisões delegadas pode limitar a supervisão humana.
+Não basta manter uma etapa de aprovação humana no processo. É preciso preservar as condições que permitem às pessoas exercer seu julgamento.
 
 ## Quem pode mudar a especificação?
 
