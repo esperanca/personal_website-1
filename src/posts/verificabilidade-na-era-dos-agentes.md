@@ -31,13 +31,15 @@ Quanto mais atores participam de um serviço, mais complexa se torna a verifica�
 
 ## O comportamento é a especificação
 
-Uma das abordagens que venho desenvolvendo na pesquisa é o BDAD (*Behavior-Driven Agent Design*), uma proposta para especificar, implementar e avaliar o comportamento de agentes.
+Uma das abordagens que venho desenvolvendo na pesquisa é o [BDAD](/posts/notas-007/) (*Behavior-Driven Agent Design*), uma proposta para especificar, implementar e avaliar o comportamento de agentes.
 
 Parte da inspiração vem de duas práticas conhecidas da engenharia de software. O *Test-Driven Development* (TDD), popularizado por [Kent Beck](https://www.informit.com/store/test-driven-development-by-example-by-example-9780321146533), utiliza testes para orientar a implementação. No início dos anos 2000, [Dan North](https://dannorth.net/blog/introducing-bdd/) desenvolveu o *Behavior-Driven Development* (BDD) a partir de dificuldades que encontrava ao ensinar TDD. A mudança de vocabulário, dos testes para o comportamento esperado, ajudou a aproximar a discussão de requisitos das pessoas que conheciam o negócio.
 
 Tenho investigado até onde podemos levar essa ideia quando desenhamos agentes. Um agente pode escolher ferramentas e percorrer caminhos diferentes para alcançar um mesmo objetivo. Algumas dessas escolhas podem variar; outras precisam respeitar condições que não podem ser violadas.
 
-No exemplo do pagamento, o objetivo é cancelar uma transação específica. Um dos invariantes é que o agente não deve executar a operação enquanto houver ambiguidade sobre qual pagamento o cliente quer cancelar. Outro diz respeito à autorização. Também precisamos determinar quais evidências permitem ao agente afirmar que o cancelamento foi concluído.
+No exemplo do pagamento, o objetivo é cancelar uma transação específica. Um dos invariantes é que o agente não deve executar a operação enquanto houver ambiguidade sobre qual pagamento o cliente quer cancelar.[^1] Outro diz respeito à autorização. Também precisamos determinar quais evidências permitem ao agente afirmar que o cancelamento foi concluído.
+
+[^1]: Invariante é uma condição que precisa continuar valendo em qualquer caminho que o agente siga, do início ao fim da tarefa. O objetivo diz aonde o agente deve chegar. O invariante diz o que ele não pode violar no percurso.
 
 Chamo de contrato comportamental (*agent behaviour contract*) o artefato que descreve uma situação, o comportamento esperado e as evidências necessárias para avaliar se esse comportamento foi preservado. O modelo e o prompt podem mudar sem que o contrato precise mudar junto.
 
@@ -51,17 +53,17 @@ Em 12 de dezembro, Johnny Ho, cofundador da Perplexity, publicou uma [reflexão 
 
 Ho observa que, à medida que agentes participam da manutenção dos sistemas de uma empresa, podem acumular conhecimento sobre seu funcionamento. A pergunta que ele propõe é como delegar também a escolha do que fazer a seguir e permitir que esses agentes aperfeiçoem os próprios sistemas com segurança.
 
-Para 2027, ele antevê maior automação do ciclo de engenharia, da correção de bugs à implantação. Por isso, escreve, prever resultados se torna mais crítico do que nunca, e as empresas vão precisar identificar artefatos aprovados por pessoas e verificados.[^1] Uma das respostas à publicação acrescenta a necessidade de verificar o que os agentes produzem.
+Para 2027, ele antevê maior automação do ciclo de engenharia, da correção de bugs à implantação. Por isso, escreve, prever resultados se torna mais crítico do que nunca, e as empresas vão precisar identificar artefatos aprovados por pessoas e verificados.[^2] Uma das respostas à publicação acrescenta a necessidade de verificar o que os agentes produzem.
 
-[^1]: Artefato é o produto concreto de um trabalho, algo que pode ser examinado, aprovado ou modificado. Na publicação de Ho, são as coisas que os agentes produzem, como uma correção de código ou uma nova versão do sistema. Neste texto, a palavra também vale para documentos, como uma especificação ou um contrato comportamental.
+[^2]: Artefato é o produto concreto de um trabalho, algo que pode ser examinado, aprovado ou modificado. Na publicação de Ho, são as coisas que os agentes produzem, como uma correção de código ou uma nova versão do sistema. Neste texto, a palavra também vale para documentos, como uma especificação ou um contrato comportamental.
 
 Há uma diferença importante entre aprovar e verificar. Podemos aprovar um artefato sem ter verificado suas propriedades. Podemos também verificar suas propriedades sem ter decidido se o artefato deveria existir daquela forma.
 
 ## Verificação formal
 
-A engenharia de software dispõe há décadas de técnicas para especificar e verificar propriedades de programas. Uma referência particularmente interessante para o BDAD é o *Design by Contract*, de Bertrand Meyer, que utiliza pré-condições, pós-condições e invariantes[^2] para estabelecer obrigações e garantias entre componentes de software.
+A engenharia de software dispõe há décadas de técnicas para especificar e verificar propriedades de programas. Uma referência particularmente interessante para o BDAD é o *Design by Contract*, de Bertrand Meyer, que utiliza pré-condições, pós-condições e invariantes[^3] para estabelecer obrigações e garantias entre componentes de software.
 
-[^2]: Pré-condição é o que precisa ser verdade antes de uma operação começar. Pós-condição é o que ela entrega ao terminar. Invariante é o que continua valendo antes e depois de cada operação.
+[^3]: Pré-condição é o que precisa ser verdade antes de uma operação começar. Pós-condição é o que ela entrega ao terminar. Invariante é o que continua valendo antes e depois de cada operação.
 
 Imagine que queremos estabelecer que uma função de cancelamento de pagamento não possa ser executada com sucesso sem a autorização requerida. Podemos escrever testes que exercitem diferentes situações. A verificação formal permite demonstrar matematicamente que uma propriedade é satisfeita em todas as execuções abrangidas por um modelo, dadas as suas premissas.
 
@@ -73,27 +75,27 @@ Um dos obstáculos práticos à adoção dessas técnicas é o trabalho necessá
 
 Em 17 de dezembro, a Anthropic disponibilizou o [Rattle](https://github.com/anthropics/rattle), uma linguagem de programação experimental, semelhante a Rust, concebida para um cenário de desenvolvimento em que agentes escrevem parte substancial do software.
 
-As funções podem conter contratos formais, cujas condições dão origem a obrigações de prova.[^3] Um assistente de provas,[^4] o AnTT, verifica essas demonstrações. A linguagem dispõe ainda de um backend[^5] verificado, que procura preservar as propriedades estabelecidas até o código executável.
+As funções podem conter contratos formais, cujas condições dão origem a obrigações de prova.[^4] Um assistente de provas,[^5] o AnTT, verifica essas demonstrações. A linguagem dispõe ainda de um backend[^6] verificado, que procura preservar as propriedades estabelecidas até o código executável.
 
-[^3]: Uma obrigação de prova (*proof obligation*) é uma afirmação que precisa ser demonstrada para que o programa seja aceito. No exemplo da documentação do Rattle, a função que lê um item de uma lista só aceita índices menores que o tamanho da lista, e cada chamada precisa demonstrar que respeita esse limite.
+[^4]: Uma obrigação de prova (*proof obligation*) é uma afirmação que precisa ser demonstrada para que o programa seja aceito. No exemplo da documentação do Rattle, a função que lê um item de uma lista só aceita índices menores que o tamanho da lista, e cada chamada precisa demonstrar que respeita esse limite.
 
-[^4]: Em inglês, *proof assistant*. Programa que confere, passo a passo, se uma demonstração matemática está correta.
+[^5]: Em inglês, *proof assistant*. Programa que confere, passo a passo, se uma demonstração matemática está correta.
 
-[^5]: A etapa final do compilador, que traduz o programa para código de máquina.
+[^6]: A etapa final do compilador, que traduz o programa para código de máquina.
 
 Compiladores verificados, como o CompCert, já existem. O interesse do Rattle está na combinação dessa tradição com a possibilidade de utilizar agentes na elaboração das implementações e das respectivas provas.
 
-Ainda há componentes dos quais a verificação depende sem demonstrar sua correção, como a primeira tradução do código-fonte para o formato interno do compilador.[^6] O próprio AnTT ainda não foi verificado, e a documentação admite falhas conhecidas nele e na linguagem. O projeto também não passou por auditoria de segurança e não é recomendado para produção.
+Ainda há componentes dos quais a verificação depende sem demonstrar sua correção, como a primeira tradução do código-fonte para o formato interno do compilador.[^7] O próprio AnTT ainda não foi verificado, e a documentação admite falhas conhecidas nele e na linguagem. O projeto também não passou por auditoria de segurança e não é recomendado para produção.
 
-[^6]: A documentação chama esse formato de MIR e trata a tradução para ele como confiável, sem prova, porque a linguagem ainda não tem uma semântica formal definida.
+[^7]: A documentação chama esse formato de MIR e trata a tradução para ele como confiável, sem prova, porque a linguagem ainda não tem uma semântica formal definida.
 
 No dia seguinte ao lançamento, um pesquisador de métodos formais abriu um [pull request intitulado No Thanks](https://github.com/anthropics/rattle/pull/27), propondo, em tom de brincadeira, a remoção de todo o projeto. Depois, numa edição da descrição do pedido, esclareceu que recebia com entusiasmo o interesse pela verificação formal, mas criticava o que considerava uma falta de diálogo com pesquisadores de teoria dos tipos e linguagens de programação. Alegou que pesquisadores cujas contribuições fundamentaram o trabalho não haviam sido consultados. A documentação da Anthropic reconhece influências acadêmicas, mas não pude confirmar de maneira independente a alegação sobre a consulta.
 
 Outra discussão me chamou a atenção.
 
-Em 19 de dezembro, o desenvolvedor Modestas Valauskas publicou [três problemas de sintaxe no parser formalmente verificado do Rattle](https://modulovalue.com/blog/bugs-in-a-verified-parser/).[^7] Em um dos casos, uma anotação antes de um caractere provocava a rejeição do código, enquanto a mesma anotação antes de um número era aceita. Os três casos foram reproduzidos por outro desenvolvedor, na discussão do Hacker News.
+Em 19 de dezembro, o desenvolvedor Modestas Valauskas publicou [três problemas de sintaxe no parser formalmente verificado do Rattle](https://modulovalue.com/blog/bugs-in-a-verified-parser/).[^8] Em um dos casos, uma anotação antes de um caractere provocava a rejeição do código, enquanto a mesma anotação antes de um número era aceita. Os três casos foram reproduzidos por outro desenvolvedor, na discussão do Hacker News.
 
-[^7]: Parser é o componente que lê o código-fonte e reconhece sua estrutura.
+[^8]: Parser é o componente que lê o código-fonte e reconhece sua estrutura.
 
 A implementação estava de acordo com a gramática formal, o conjunto de regras que define o que conta como código válido na linguagem. O problema apontado estava no fato de que a gramática aparentemente não correspondia à intenção de quem havia concebido a linguagem.
 
