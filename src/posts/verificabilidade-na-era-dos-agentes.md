@@ -47,7 +47,7 @@ O BDAD ainda é uma proposta metodológica em desenvolvimento, sem validação e
 
 ## Uma empresa feita de pessoas e agentes
 
-Em 12 de dezembro, Johnny Ho, cofundador da Perplexity, publicou uma [reflexão sobre a composição das empresas](https://x.com/randomjohnnyh/status/2131806596003205228):
+Em 12 de dezembro, Johnny Ho, cofundador da Perplexity, publicou uma [reflexão](https://x.com/randomjohnnyh/status/2131806596003205228) sobre a composição das empresas:
 
 > The company is the sum of the people and the agents.
 
@@ -89,23 +89,23 @@ Ainda há componentes dos quais a verificação depende sem demonstrar sua corre
 
 [^7]: A documentação chama esse formato de MIR e trata a tradução para ele como confiável, sem prova, porque a linguagem ainda não tem uma semântica formal definida.
 
-No dia seguinte ao lançamento, um pesquisador de métodos formais abriu um [pull request intitulado No Thanks](https://github.com/anthropics/rattle/pull/27), propondo, em tom de brincadeira, a remoção de todo o projeto. Depois, numa edição da descrição do pedido, esclareceu que recebia com entusiasmo o interesse pela verificação formal, mas criticava o que considerava uma falta de diálogo com pesquisadores de teoria dos tipos e linguagens de programação. Alegou que pesquisadores cujas contribuições fundamentaram o trabalho não haviam sido consultados. A documentação da Anthropic reconhece influências acadêmicas, mas não pude confirmar de maneira independente a alegação sobre a consulta.
+No dia seguinte ao lançamento, um pesquisador de métodos formais abriu um pull request intitulado [No Thanks](https://github.com/anthropics/rattle/pull/27), propondo, em tom de brincadeira, a remoção de todo o projeto. Depois, numa edição da descrição do pedido, esclareceu que recebia com entusiasmo o interesse pela verificação formal, mas criticava o que considerava uma falta de diálogo com pesquisadores de teoria dos tipos e linguagens de programação. Alegou que pesquisadores cujas contribuições fundamentaram o trabalho não haviam sido consultados. A documentação da Anthropic reconhece influências acadêmicas, mas não pude confirmar de maneira independente a alegação sobre a consulta.
 
 Outra discussão me chamou a atenção.
 
-Em 19 de dezembro, o desenvolvedor Modestas Valauskas publicou [três problemas de sintaxe no parser formalmente verificado do Rattle](https://modulovalue.com/blog/bugs-in-a-verified-parser/).[^8] Em um dos casos, uma anotação antes de um caractere provocava a rejeição do código, enquanto a mesma anotação antes de um número era aceita. Os três casos foram reproduzidos por outro desenvolvedor, na discussão do Hacker News.
+Em 19 de dezembro, o desenvolvedor Modestas Valauskas publicou [três problemas](https://modulovalue.com/blog/bugs-in-a-verified-parser/) de sintaxe no parser formalmente verificado do Rattle.[^8] Em um dos casos, uma anotação antes de um caractere provocava a rejeição do código, enquanto a mesma anotação antes de um número era aceita. Os três casos foram reproduzidos por outro desenvolvedor, na discussão do Hacker News.
 
 [^8]: Parser é o componente que lê o código-fonte e reconhece sua estrutura.
 
 A implementação estava de acordo com a gramática formal, o conjunto de regras que define o que conta como código válido na linguagem. O problema apontado estava no fato de que a gramática aparentemente não correspondia à intenção de quem havia concebido a linguagem.
 
-Na [discussão que se seguiu](https://news.ycombinator.com/item?id=50958822), Sujay Jayakar, um dos criadores do Rattle, reconheceu que representar a intenção do desenvolvedor em uma especificação formal continua sendo um problema de design em aberto.
+Na discussão que se seguiu no [Hacker News](https://news.ycombinator.com/item?id=50958822), Sujay Jayakar, um dos criadores do Rattle, reconheceu que representar a intenção do desenvolvedor em uma especificação formal continua sendo um problema de design em aberto.
 
 É possível demonstrar que um programa satisfaz uma especificação que não descreve adequadamente o que queremos que ele faça.
 
 ## O que os pesquisadores da OpenAI sabem sobre as decisões de seus agentes?
 
-Em 18 de dezembro, a OpenAI publicou um [estudo sobre supervisão humana](https://openai.com/index/human-oversight-of-ai-research/) (*human oversight*) no trabalho dos seus próprios pesquisadores com o Codex. Uma das partes do estudo perguntou a 94 pesquisadores sobre decisões que os agentes tinham tomado ao longo do trabalho, como mudar o que um experimento mede ou como interpretar um resultado.
+Em 18 de dezembro, a OpenAI publicou um estudo sobre [supervisão humana](https://openai.com/index/human-oversight-of-ai-research/) (*human oversight*) no trabalho dos seus próprios pesquisadores com o Codex. Uma das partes do estudo perguntou a 94 pesquisadores sobre decisões que os agentes tinham tomado ao longo do trabalho, como mudar o que um experimento mede ou como interpretar um resultado.
 
 As perguntas eram de múltipla escolha, com três alternativas. Nas decisões que os próprios pesquisadores consideraram mais importantes, eles acertaram 51% das perguntas que responderam. Um palpite ao acaso acertaria 33%. E 40% dessas decisões nem apareciam no relato que o Codex entregava ao fim do trabalho.
 
@@ -123,7 +123,7 @@ São delegações diferentes.
 
 A mudança de uma implementação pode ser verificada contra uma especificação existente. A mudança da especificação altera potencialmente os critérios usados nessa verificação. Se uma regra de negócio estabelece que uma transação exige a autorização de duas pessoas, remover essa exigência não é uma simples decisão de implementação, ainda que o novo código satisfaça perfeitamente o contrato atualizado.
 
-A autoridade para modificar a implementação precisa ser distinguida da autoridade para modificar a especificação que a governa. Numa das [respostas à publicação de Ho](https://www.teapawt.org/randomjohnnyh/status/2131806596003205228), um participante identificado como Alain chega perto dessa ideia: quando agentes passam a aperfeiçoar os próprios sistemas, a aprovação deveria recair sobre as regras que eles não podem quebrar, e não sobre os resultados.
+A autoridade para modificar a implementação precisa ser distinguida da autoridade para modificar a especificação que a governa. Numa das [respostas](https://www.teapawt.org/randomjohnnyh/status/2131806596003205228) à publicação de Ho, um participante identificado como Alain chega perto dessa ideia: quando agentes passam a aperfeiçoar os próprios sistemas, a aprovação deveria recair sobre as regras que eles não podem quebrar, e não sobre os resultados.
 
 Essa distinção ajuda a organizar quatro atividades que, no desenvolvimento de serviços com agentes, tendem a se confundir:
 
@@ -134,7 +134,7 @@ Essa distinção ajuda a organizar quatro atividades que, no desenvolvimento de 
 | Verificação | A implementação ou execução respeita as propriedades estabelecidas? |
 | Monitoramento e confirmação operacional | O que aconteceu no serviço, e quais evidências permitem examinar o resultado? |
 
-A separação entre verificar e validar (*verification and validation*, ou V&V) é antiga na engenharia de sistemas, e o [manual de engenharia de software da NASA](https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695440/SWE-055%2B-%2BRequirements%2BValidation) trata a validação de requisitos como atividade própria.
+A separação entre verificar e validar (*verification and validation*, ou V&V) é antiga na engenharia de sistemas, e o [manual](https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695440/SWE-055%2B-%2BRequirements%2BValidation) de engenharia de software da NASA trata a validação de requisitos como atividade própria.
 
 Um contrato comportamental precisa estabelecer como sua preservação poderá ser examinada. Isso não significa que todos os aspectos de um agente devam ser formalmente provados. Algumas propriedades poderão ser verificadas por métodos formais; outras dependerão de avaliações comportamentais e de registros de execução, conferidos contra os sistemas responsáveis pelo estado do serviço. Há questões que só o acompanhamento contínuo da operação poderá revelar.
 
