@@ -39,7 +39,7 @@ Tenho investigado até onde podemos levar essa ideia quando desenhamos agentes. 
 
 No exemplo do pagamento, o objetivo é cancelar uma transação específica. Um dos invariantes é que o agente não deve executar a operação enquanto houver ambiguidade sobre qual pagamento o cliente quer cancelar.[^1] Outro diz respeito à autorização. Também precisamos determinar quais evidências permitem ao agente afirmar que o cancelamento foi concluído.
 
-[^1]: Invariante é uma condição que precisa continuar valendo em qualquer caminho que o agente siga, do início ao fim da tarefa. O objetivo diz aonde o agente deve chegar. O invariante diz o que ele não pode violar no percurso.
+[^1]: Invariante é uma propriedade que permanece verdadeira em todos os estados alcançáveis de um sistema. Num agente, é a condição que precisa ser respeitada em qualquer caminho que a conversa tome.
 
 Chamo de contrato comportamental (*agent behaviour contract*) o artefato que descreve uma situação, o comportamento esperado e as evidências necessárias para avaliar se esse comportamento foi preservado. O modelo e o prompt podem mudar sem que o contrato precise mudar junto.
 
