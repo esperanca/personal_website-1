@@ -63,7 +63,7 @@ Há uma diferença importante entre aprovar e verificar. Podemos aprovar um arte
 
 A engenharia de software dispõe há décadas de técnicas para especificar e verificar propriedades de programas. Uma referência particularmente interessante para o BDAD é o *Design by Contract*, de Bertrand Meyer, que utiliza pré-condições, pós-condições e invariantes[^3] para estabelecer obrigações e garantias entre componentes de software.
 
-[^3]: Pré-condição é o que precisa ser verdade antes de uma operação começar. Pós-condição é o que ela entrega ao terminar. Invariante é o que continua valendo antes e depois de cada operação.
+[^3]: Pré-condição é o que precisa ser verdade antes de uma operação começar. Pós-condição é o que ela entrega ao terminar.
 
 Imagine que queremos estabelecer que uma função de cancelamento de pagamento não possa ser executada com sucesso sem a autorização requerida. Podemos escrever testes que exercitem diferentes situações. A verificação formal permite demonstrar matematicamente que uma propriedade é satisfeita em todas as execuções abrangidas por um modelo, dadas as suas premissas.
 
