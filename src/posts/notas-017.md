@@ -13,11 +13,11 @@ tags:
 lang: "pt-BR"
 ---
 
-![Detalhe do teclado e da inscrição Remington em uma máquina de escrever antiga.](/images/notas-017-remington.jpg)
+![Máquina de escrever Remington antiga, preta, vista de frente. As teclas são redondas, com aro de metal, e algumas letras estão apagadas pelo uso.](/images/notas-017-remington.jpg)
 
 Em setembro escrevi aqui sobre [slop](/posts/notas-009/)[^slop]. Naquele texto comentei um guia de boas práticas que a Sophie Alpert escreveu para o time dela. Uma das ideias do guia ficou comigo: escrever é pensar.
 
-Em uma entrevista a David Perell, Michael Pollan fala sobre isso de um jeito muito bonito.
+Em uma entrevista a David Perell, Michael Pollan fala sobre isso de um jeito muito bonito (em tradução livre):
 
 > Fica claro que escrever é uma forma de pensar. Não é só uma forma de expressão. Muitas vezes eu nem sei. Eu tenho os contornos gerais de para onde quero ir, mas são tantas as vezes em que descubro uma ideia no meio da escrita. Tantas vezes em que uma metáfora me ocorre. Isso faz alguma coisa com o seu cérebro, e te dá acesso a coisas que você não consegue saber só andando por aí, ou pensando, ou planejando, ou fazendo um roteiro.
 >
