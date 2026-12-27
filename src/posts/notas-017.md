@@ -1,7 +1,7 @@
 ---
 layout: layouts/post.njk
-title: "Notas #017 - O processo em si é generativo"
-metaTitle: "O processo em si é generativo"
+title: "Notas #017 - O processo é generativo"
+metaTitle: "O processo é generativo"
 metaDesc: "Sobre a escrita como forma de pensar e o que aprendemos durante o processo de fazer alguma coisa."
 date: 2026-12-27T03:00:00.000Z
 draft: false
@@ -13,7 +13,9 @@ tags:
 lang: "pt-BR"
 ---
 
-Em setembro escrevi aqui sobre [slop](/posts/notas-009/). Naquele texto comentei um guia de boas práticas que a Sophie Alpert escreveu para o time dela. Uma das ideias do guia ficou comigo: escrever é pensar.
+![Detalhe do teclado e da inscrição Remington em uma máquina de escrever antiga.](/images/notas-017-remington.jpg)
+
+Em setembro escrevi aqui sobre [slop](/posts/notas-009/)[^slop]. Naquele texto comentei um guia de boas práticas que a Sophie Alpert escreveu para o time dela. Uma das ideias do guia ficou comigo: escrever é pensar.
 
 Em uma entrevista a David Perell, Michael Pollan fala sobre isso de um jeito muito bonito. Vale compartilhar este trecho, em tradução livre:
 
@@ -34,3 +36,5 @@ Achei curioso o uso que Pollan faz da palavra _generativo_. A gente tem usado mu
 Tenho pensado nisso quando se fala em ganhos de produtividade com IA. Se o trabalho que deixei de fazer era também uma oportunidade de aprender, será que faz sentido medir o ganho só pelo tempo que economizei?
 
 [Entrevista de Michael Pollan a David Perell](https://www.youtube.com/watch?v=EP0N3XVvBL8&t=3948s).
+
+[^slop]: Termo usado para descrever conteúdo gerado por IA com pouca substância, frequentemente produzido ou compartilhado sem o devido cuidado.
