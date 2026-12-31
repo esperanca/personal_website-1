@@ -66,4 +66,15 @@
                 });
             }
           });
-      }\n    </script>\n    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>\n    <script>\n      mermaid.initialize({ startOnLoad: true, theme: 'default' });\n      mermaid.contentLoaded();\n    </script>\n  </body>\n</html>
+      }
+    </script>
+    {# O Mermaid pesa cerca de 3 MB: só entra nas páginas que têm diagrama. #}
+    {% if content and content.indexOf('class="mermaid"') !== -1 %}
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, theme: 'default' });
+      mermaid.contentLoaded();
+    </script>
+    {% endif %}
+  </body>
+</html>
